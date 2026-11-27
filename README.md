@@ -139,8 +139,13 @@ cd termux-edl
 git submodule update --init --recursive
 
 # Install Python dependencies
-pip install --upgrade pip
-pip install -r requirements.txt
+# (pycryptodomex provides the "Cryptodome" module used by edlclient;
+#  do not upgrade pip here, Termux ships a patched pip)
+python -m pip install pyusb pyserial docopt pycryptodomex colorama capstone qrcode requests passlib lxml
+
+# Optional: only needed by the Tools/*.py helpers
+pkg install -y python-cryptography python-pynacl python-bcrypt
+python -m pip install --no-deps "paramiko>=4.0.0,<5" "Exscript>=2.6.32" future
 
 # Usage (auto-detects Termux environment)
 python edl.py <command>
